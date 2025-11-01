@@ -1,0 +1,11 @@
+MATCHUP,PRED_HOME%,PRED_AWAY%,ODDS_HOME%,ODDS_AWAY%,VALUE_HOME%,VALUE_AWAY%,RECO_HOME,RECO_AWAY,HOME_TEAM,AWAY_TEAM,PROB_HOME,PROB_AWAY,SCORE_HOME,SCORE_AWAY,RECOMMENDATION
+Indiana Pacers vs Orlando Magic,48.8,51.2,45.8,54.2,3.01,-3.01,✅ Bet HOME,❌,Indiana Pacers,Orlando Magic,44.18,55.82,87,110,BET AWAY
+Atlanta Hawks vs New York Knicks,49.5,50.5,50.8,49.2,-1.3,1.3,❌,❌,Atlanta Hawks,New York Knicks,52.96,47.04,83,84,NO BET
+Milwaukee Bucks vs Los Angeles Lakers,50.7,49.3,54.8,45.2,-4.06,4.06,❌,✅ Bet AWAY,Milwaukee Bucks,Los Angeles Lakers,48.96,51.04,104,83,NO BET
+Washington Wizards vs Toronto Raptors,49.5,50.5,43.6,56.4,5.95,-5.95,✅ Bet HOME,❌,Washington Wizards,Toronto Raptors,45.96,54.04,101,111,NO BET
+Charlotte Hornets vs Denver Nuggets,48.2,51.8,49.8,50.2,-1.57,1.57,❌,❌,Charlotte Hornets,Denver Nuggets,51.6,48.4,109,108,NO BET
+Chicago Bulls vs Cleveland Cavaliers,51.1,48.9,42.2,57.8,8.88,-8.88,✅ Bet HOME,❌,Chicago Bulls,Cleveland Cavaliers,50.37,49.63,90,103,NO BET
+Boston Celtics vs LA Clippers,50.7,49.3,45.4,54.6,5.32,-5.32,✅ Bet HOME,❌,Boston Celtics,LA Clippers,49.18,50.82,105,109,NO BET
+Oklahoma City Thunder vs Sacramento Kings,51.7,48.3,51.7,48.3,0.01,-0.01,❌,❌,Oklahoma City Thunder,Sacramento Kings,47.7,52.3,96,113,NO BET
+Houston Rockets vs San Antonio Spurs,49.4,50.6,39.1,60.9,10.27,-10.27,✅ Bet HOME,❌,Houston Rockets,San Antonio Spurs,59.64,40.35,107,91,BET HOME
+Dallas Mavericks vs Miami Heat,47.6,52.4,45.4,54.6,2.24,-2.24,❌,❌,Dallas Mavericks,Miami Heat,44.22,55.78,98,102,BET AWAY

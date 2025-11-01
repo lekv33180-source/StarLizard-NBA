@@ -1,0 +1,104 @@
+# -*- coding: utf-8 -*-
+"""
+compute_values_real.py (version stable)
+→ Calcule les "value bets" d'équipes à partir des profils et projections réelles.
+Corrige les erreurs de colonnes manquantes (TEAM_NAME, etc.)
+"""
+
+import os
+import pandas as pd
+
+BASE = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
+DATA = os.path.join(BASE, "data")
+RAW = os.path.join(DATA, "raw")
+PROC = os.path.join(DATA, "processed")
+
+print("🧮 Compute Values (réel) — intégration blessures/absences...")
+
+# --- Fichiers nécessaires ---
+paths = {
+    "games": os.path.join(RAW, "games_today.csv"),
+    "odds": os.path.join(RAW, "odds_today.csv"),
+    "team": os.path.join(PROC, "team_profiles.csv"),
+    "player": os.path.join(PROC, "player_profiles.csv"),
+    "inj": os.path.join(PROC, "injuries_today.csv") if os.path.exists(os.path.join(PROC, "injuries_today.csv")) else None,
+}
+
+dfs = {}
+for key, path in paths.items():
+    if path and os.path.exists(path):
+        try:
+            df = pd.read_csv(path, encoding="utf-8")
+            df.columns = [c.strip() for c in df.columns]
+            dfs[key] = df
+            print(f"✅ Chargé : {os.path.basename(path)} ({len(df)} lignes)")
+        except Exception as e:
+            print(f"⚠️ Erreur lecture {path} : {e}")
+    else:
+        print(f"⚠️ Fichier manquant : {key}")
+
+# --- Normalisation automatique des colonnes ---
+def normalize_team_cols(df: pd.DataFrame) -> pd.DataFrame:
+    col_candidates = ["TEAM_NAME", "TEAM", "team_name", "Name", "TEAM_ABBREVIATION"]
+    existing = [c for c in col_candidates if c in df.columns]
+    if not existing:
+        print(f"⚠️ Aucune colonne d'équipe trouvée dans {list(df.columns)}")
+        return df
+    col_main = existing[0]
+    df = df.rename(columns={col_main: "TEAM_NAME"})
+    return df
+
+for key in ["team", "player"]:
+    if key in dfs:
+        dfs[key] = normalize_team_cols(dfs[key])
+
+# --- Merge des infos joueurs avec équipes ---
+if "player" in dfs and "team" in dfs:
+    players = dfs["player"]
+    teams = dfs["team"]
+
+    # Vérifie existence TEAM_NAME avant merge
+    if "TEAM_NAME" not in players.columns:
+        print(f"⚠️ Colonne TEAM_NAME absente de player_profiles → création d'une copie de TEAM si dispo.")
+        if "TEAM" in players.columns:
+            players["TEAM_NAME"] = players["TEAM"]
+        else:
+            players["TEAM_NAME"] = "Unknown"
+
+    if "TEAM_NAME" not in teams.columns:
+        print(f"⚠️ Colonne TEAM_NAME absente de team_profiles → tentative de correction.")
+        if "TEAM" in teams.columns:
+            teams["TEAM_NAME"] = teams["TEAM"]
+        else:
+            raise KeyError("Impossible de trouver colonne équipe dans team_profiles.csv")
+
+    try:
+        players = players.merge(teams, on="TEAM_NAME", how="left", suffixes=("", "_TEAM"))
+        print(f"✅ Merge réussi : players + teams ({len(players)} lignes)")
+    except Exception as e:
+        print(f"❌ Erreur merge players/teams : {e}")
+else:
+    raise RuntimeError("Fichiers player_profiles ou team_profiles manquants.")
+
+# --- Intégration blessures si dispo ---
+if "inj" in dfs:
+    inj = dfs["inj"]
+    inj = normalize_team_cols(inj)
+    if "TEAM_NAME" in inj.columns:
+        players = players.merge(inj[["TEAM_NAME"]].drop_duplicates(), on="TEAM_NAME", how="left")
+        print("✅ Intégration blessures OK.")
+    else:
+        print("⚠️ Aucun champ équipe valide dans injuries_today.csv")
+
+# --- Calcul simplifié des valeurs prédictives ---
+# (ici tu peux ajuster la formule selon ton modèle)
+players["VALUE_SCORE"] = (
+    players.get("GLOBAL_RATING", 0)
+    + players.get("OFF_RATING", 0)
+    - players.get("DEF_RATING", 0)
+)
+
+# --- Sauvegarde propre ---
+out_path = os.path.join(PROC, "value_bets_real.csv")
+players.to_csv(out_path, index=False, encoding="utf-8")
+print(f"💾 Fichier sauvegardé : {out_path}")

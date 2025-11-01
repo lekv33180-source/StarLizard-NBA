@@ -1,0 +1,88 @@
+import os
+import pandas as pd
+import numpy as np
+from nba_api.stats.endpoints import playergamelog, commonplayerinfo
+from nba_api.stats.static import players
+from tqdm import tqdm
+import time
+
+# =============================
+# CONFIGURATION
+# =============================
+OUTPUT_PATH = "../../data/processed/player_profiles.csv"
+NB_LAST_GAMES = 10  # Nombre de matchs récents à prendre en compte
+
+# =============================
+# FONCTIONS
+# =============================
+
+def get_player_position(player_id):
+    """Récupère la position du joueur."""
+    try:
+        info = commonplayerinfo.CommonPlayerInfo(player_id=player_id)
+        position = info.common_player_info.get_dict()["data"][0][14]  # POSITION
+        return position
+    except Exception:
+        return None
+
+
+def get_recent_stats(player_id, nb_games=NB_LAST_GAMES):
+    """Récupère les stats des X derniers matchs d’un joueur."""
+    try:
+        log = playergamelog.PlayerGameLog(player_id=player_id, season='2024-25')
+        df = log.get_data_frames()[0]
+        df = df.head(nb_games)
+        return {
+            "PTS_mean": df["PTS"].mean(),
+            "PTS_std": df["PTS"].std(),
+            "REB_mean": df["REB"].mean(),
+            "REB_std": df["REB"].std(),
+            "AST_mean": df["AST"].mean(),
+            "AST_std": df["AST"].std(),
+            "FG3M_mean": df["FG3M"].mean(),
+            "FG3M_std": df["FG3M"].std(),
+            "MIN_mean": df["MIN"].mean(),
+            "MIN_std": df["MIN"].std()
+        }
+    except Exception:
+        return None
+
+
+def build_player_profiles(limit=50):
+    """Construit un DataFrame des profils joueurs NBA."""
+    print("🏀 Récupération des profils joueurs NBA...")
+    all_players = players.get_active_players()
+    profiles = []
+
+    for p in tqdm(all_players[:limit], desc="Création des profils"):
+        player_id = p["id"]
+        player_name = p["full_name"]
+
+        stats = get_recent_stats(player_id)
+        if not stats:
+            continue
+
+        position = get_player_position(player_id)
+
+        profiles.append({
+            "Player": player_name,
+            "Player_ID": player_id,
+            "Position": position,
+            **stats
+        })
+
+        time.sleep(0.6)  # Pause anti-ban NBA API
+
+    df = pd.DataFrame(profiles)
+    os.makedirs("../../data/processed", exist_ok=True)
+    df.to_csv(OUTPUT_PATH, index=False)
+    print(f"✅ Profils générés : {len(df)} joueurs enregistrés dans {OUTPUT_PATH}")
+    return df
+
+
+# =============================
+# EXECUTION
+# =============================
+if __name__ == "__main__":
+    df_profiles = build_player_profiles(limit=100)  # limite = 100 joueurs pour le test
+    print(df_profiles.head())

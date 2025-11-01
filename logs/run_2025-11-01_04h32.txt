@@ -1,0 +1,40 @@
+=== StarLizard NBA - RUN FIXED UTF-8 ===
+Date : today
+→ Exécution : C:\Users\killian\AppData\Local\Programs\Python\Python312\python.exe -Xutf8 C:\Users\killian\Desktop\Projet Lizard NBA\src\Simulation\get_games_real.py
+🏀 Lancement récupération des matchs NBA réels...
+🟢 Récupération des matchs NBA via The Odds API...
+💾 14 matchs enregistrés dans ..\data\raw\games_today.csv
+                             game_id  ...            start_time
+0   8cf5f0182f14070fbb4decdff17134ed  ...  2025-11-01T01:42:49Z
+1   a89a548bc7214404c8d7abfe85817c80  ...  2025-11-01T02:10:56Z
+2   17245e545f4c4aa961de57270f16b2c7  ...  2025-11-01T02:12:20Z
+3   c06e17e4142d0a944fb49b49e0a2de6c  ...  2025-11-01T02:40:17Z
+4   1eb306bc928cde16b480fbf6493b53a6  ...  2025-11-01T21:10:00Z
+5   1f76df620a1e6d0d2a788a9defbc3b71  ...  2025-11-01T22:10:00Z
+6   93b396908512d5c442233a73915097d7  ...  2025-11-01T23:10:00Z
+7   30d2f5a8d2c0848e608e6d9904f7242b  ...  2025-11-01T23:10:00Z
+8   b406e64442d9cccd0d36a3ff6ba0aa86  ...  2025-11-02T00:10:00Z
+9   6f6b9b2f30e3b0c1289b6df52d1f5b1e  ...  2025-11-02T02:10:00Z
+10  f557c9173a46a3c7c87afb4bd68f6644  ...  2025-12-25T17:00:00Z
+11  4ca0a40cec306fd9a3c9b36b1e76500e  ...  2025-12-25T19:30:00Z
+12  9010f7d8f26d5880c63b67355800f997  ...  2025-12-25T22:00:00Z
+13  6b9d46fb1b22af30b771b5f6b8a4c6f8  ...  2025-12-26T03:30:00Z
+
+[14 rows x 4 columns]
+✅ Fichier de matchs réels prêt.
+[OK] 14 matchs du jour enregistrés.
+→ Exécution : C:\Users\killian\AppData\Local\Programs\Python\Python312\python.exe -Xutf8 C:\Users\killian\Desktop\Projet Lizard NBA\src\Simulation\update_all_real.py
+C:\Users\killian\AppData\Local\Programs\Python\Python312\python.exe: can't open file 'C:\\Users\\killian\\Desktop\\Projet Lizard NBA\\src\\Simulation\\update_all_real.py': [Errno 2] No such file or directory
+
+❌ Erreur d'exécution: Script failed: C:\Users\killian\Desktop\Projet Lizard NBA\src\Simulation\update_all_real.py
+❌ ERREUR FATALE
+Script failed: C:\Users\killian\Desktop\Projet Lizard NBA\src\Simulation\update_all_real.py
+Traceback (most recent call last):
+  File "C:\Users\killian\Desktop\Projet Lizard NBA\src\run_starLizard_fixed.py", line 122, in main
+    step_update_all()
+  File "C:\Users\killian\Desktop\Projet Lizard NBA\src\run_starLizard_fixed.py", line 69, in step_update_all
+    run_py(os.path.join(SIM, "update_all_real.py"))
+  File "C:\Users\killian\Desktop\Projet Lizard NBA\src\run_starLizard_fixed.py", line 43, in run_py
+    raise RuntimeError(f"Script failed: {script_path}")
+RuntimeError: Script failed: C:\Users\killian\Desktop\Projet Lizard NBA\src\Simulation\update_all_real.py
+

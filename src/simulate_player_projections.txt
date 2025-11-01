@@ -1,0 +1,85 @@
+# -*- coding: utf-8 -*-
+"""
+simulate_player_projections.py — génère des projections joueur pour les matchs du jour.
+Fallback si historiques absents -> baseline récente.
+
+Entrées:
+  data/raw/games_today.csv
+  data/raw/player_game_logs.csv   (historique consolidé 2025-26 ; fallback si absent)
+Sortie:
+  data/processed/projected_player_stats.csv
+"""
+
+import argparse, os, csv, datetime as dt
+import pandas as pd
+import numpy as np
+
+RAW = "data/raw"
+PRO = "data/processed"
+
+PLAYER_OUT = os.path.join(PRO, "projected_player_stats.csv")
+
+def safe_read_csv(path: str) -> pd.DataFrame:
+    if not os.path.exists(path):
+        return pd.DataFrame()
+    try:
+        return pd.read_csv(path)
+    except Exception:
+        return pd.read_csv(path, encoding="utf-8", engine="python")
+
+def _recent_baseline(df_logs: pd.DataFrame) -> pd.DataFrame:
+    # moyenne glissante 7 matchs
+    if df_logs.empty:
+        return pd.DataFrame(columns=["PLAYER","TEAM","proj_pts","proj_ast","proj_reb","min"])
+    df = df_logs.copy()
+    # colonnes flex
+    name_col = next((c for c in df.columns if c.upper() in ("PLAYER","PLAYER_NAME","NAME")), "PLAYER")
+    team_col = next((c for c in df.columns if "TEAM" in c.upper()), "TEAM")
+    pts = next((c for c in df.columns if c.upper() in ("PTS","POINTS")), None)
+    ast = next((c for c in df.columns if c.upper() in ("AST","ASSISTS")), None)
+    reb = next((c for c in df.columns if c.upper() in ("REB","TRB","REBOUNDS")), None)
+    mins= next((c for c in df.columns if c.upper() in ("MIN","MINUTES")), None)
+
+    need = [name_col, team_col, pts, ast, reb, mins]
+    if any(c is None for c in need):
+        # baseline neutre
+        return pd.DataFrame(columns=["PLAYER","TEAM","proj_pts","proj_ast","proj_reb","min"])
+
+    df = df[need].rename(columns={name_col:"PLAYER", team_col:"TEAM", pts:"PTS", ast:"AST", reb:"REB", mins:"MIN"})
+    df = df.groupby("PLAYER").tail(7).groupby(["PLAYER","TEAM"]).agg(
+        proj_pts=("PTS","mean"),
+        proj_ast=("AST","mean"),
+        proj_reb=("REB","mean"),
+        min=("MIN","mean")
+    ).reset_index()
+    return df
+
+def project(date_str: str) -> pd.DataFrame:
+    games = safe_read_csv(os.path.join(RAW,"games_today.csv"))
+    logs  = safe_read_csv(os.path.join(RAW,"player_game_logs.csv"))
+
+    # baseline si pas d’historiques
+    proj = _recent_baseline(logs)
+
+    # restreindre aux équipes qui jouent aujourd’hui
+    teams_today = set(games["home_team"].tolist()+games["away_team"].tolist())
+    if "TEAM" in proj.columns:
+        proj = proj[proj["TEAM"].isin(teams_today)].copy()
+
+    proj["date"] = date_str
+    return proj
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--date", default=dt.datetime.utcnow().date().isoformat())
+    ap.add_argument("--season", default="2025-26")
+    ap.add_argument("--out", default=PLAYER_OUT)
+    args = ap.parse_args()
+
+    os.makedirs(PRO, exist_ok=True)
+    df = project(args.date)
+    df.to_csv(args.out, index=False)
+    print(f"[OK] {len(df)} projections joueur -> {os.path.abspath(args.out)}")
+
+if __name__=="__main__":
+    main()

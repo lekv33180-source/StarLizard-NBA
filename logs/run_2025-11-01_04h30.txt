@@ -1,0 +1,23 @@
+=== StarLizard NBA — RUN FIXED ===
+Base: C:\Users\killian\Desktop\Projet Lizard NBA
+Date cible: today
+→ run: C:\Users\killian\AppData\Local\Programs\Python\Python312\python.exe C:\Users\killian\Desktop\Projet Lizard NBA\src\Simulation\get_games_real.py
+Traceback (most recent call last):
+  File "C:\Users\killian\Desktop\Projet Lizard NBA\src\Simulation\get_games_real.py", line 73, in <module>
+    print("\U0001f3c0 Lancement récupération des matchs NBA réels...")
+  File "C:\Users\killian\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f3c0' in position 0: character maps to <undefined>
+
+❌ ERREUR FATALE
+Script failed: C:\Users\killian\Desktop\Projet Lizard NBA\src\Simulation\get_games_real.py
+Traceback (most recent call last):
+  File "C:\Users\killian\Desktop\Projet Lizard NBA\src\run_starLizard_fixed.py", line 273, in main
+    games = step_get_games()
+            ^^^^^^^^^^^^^^^^
+  File "C:\Users\killian\Desktop\Projet Lizard NBA\src\run_starLizard_fixed.py", line 136, in step_get_games
+    run_py(path)
+  File "C:\Users\killian\Desktop\Projet Lizard NBA\src\run_starLizard_fixed.py", line 129, in run_py
+    raise RuntimeError(f"Script failed: {path}")
+RuntimeError: Script failed: C:\Users\killian\Desktop\Projet Lizard NBA\src\Simulation\get_games_real.py

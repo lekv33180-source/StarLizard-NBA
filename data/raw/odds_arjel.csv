@@ -1,0 +1,49 @@
+GAME_UUID,home_team,away_team,bookmaker,last_update,market,name,point,odds
+ea886ac9a60e20c549a0e74bc60aa4cc,Indiana Pacers,Atlanta Hawks,Unibet,2025-11-01T00:03:31Z,h2h,Atlanta Hawks,,1.8
+ea886ac9a60e20c549a0e74bc60aa4cc,Indiana Pacers,Atlanta Hawks,Unibet,2025-11-01T00:03:31Z,h2h,Indiana Pacers,,2.02
+ea886ac9a60e20c549a0e74bc60aa4cc,Indiana Pacers,Atlanta Hawks,Unibet,2025-11-01T00:03:31Z,spreads,Atlanta Hawks,-1.5,1.88
+ea886ac9a60e20c549a0e74bc60aa4cc,Indiana Pacers,Atlanta Hawks,Unibet,2025-11-01T00:03:31Z,spreads,Indiana Pacers,1.5,1.86
+3784e9747b97bec1c1aab8f693656f18,Philadelphia 76ers,Boston Celtics,Unibet,2025-11-01T00:03:31Z,h2h,Boston Celtics,,1.15
+3784e9747b97bec1c1aab8f693656f18,Philadelphia 76ers,Boston Celtics,Unibet,2025-11-01T00:03:31Z,h2h,Philadelphia 76ers,,5.5
+3784e9747b97bec1c1aab8f693656f18,Philadelphia 76ers,Boston Celtics,Unibet,2025-11-01T00:03:31Z,spreads,Boston Celtics,-11.0,1.9
+3784e9747b97bec1c1aab8f693656f18,Philadelphia 76ers,Boston Celtics,Unibet,2025-11-01T00:03:31Z,spreads,Philadelphia 76ers,11.0,1.84
+7a51e863b793a95f2c4359790aea2172,Cleveland Cavaliers,Toronto Raptors,Unibet,2025-11-01T00:03:31Z,h2h,Cleveland Cavaliers,,1.7
+7a51e863b793a95f2c4359790aea2172,Cleveland Cavaliers,Toronto Raptors,Unibet,2025-11-01T00:03:31Z,h2h,Toronto Raptors,,2.15
+7a51e863b793a95f2c4359790aea2172,Cleveland Cavaliers,Toronto Raptors,Unibet,2025-11-01T00:03:31Z,spreads,Cleveland Cavaliers,-2.5,1.84
+7a51e863b793a95f2c4359790aea2172,Cleveland Cavaliers,Toronto Raptors,Unibet,2025-11-01T00:03:31Z,spreads,Toronto Raptors,2.5,1.9
+dda8c805aac91a7a454acbfdf2ee3ed1,Chicago Bulls,New York Knicks,Unibet,2025-11-01T00:03:31Z,h2h,Chicago Bulls,,2.7
+dda8c805aac91a7a454acbfdf2ee3ed1,Chicago Bulls,New York Knicks,Unibet,2025-11-01T00:03:31Z,h2h,New York Knicks,,1.48
+dda8c805aac91a7a454acbfdf2ee3ed1,Chicago Bulls,New York Knicks,Unibet,2025-11-01T00:03:31Z,spreads,Chicago Bulls,5.0,1.92
+dda8c805aac91a7a454acbfdf2ee3ed1,Chicago Bulls,New York Knicks,Unibet,2025-11-01T00:03:31Z,spreads,New York Knicks,-5.0,1.9
+8cf5f0182f14070fbb4decdff17134ed,Memphis Grizzlies,Los Angeles Lakers,Unibet,2025-11-01T00:03:31Z,h2h,Los Angeles Lakers,,1.73
+8cf5f0182f14070fbb4decdff17134ed,Memphis Grizzlies,Los Angeles Lakers,Unibet,2025-11-01T00:03:31Z,h2h,Memphis Grizzlies,,2.14
+8cf5f0182f14070fbb4decdff17134ed,Memphis Grizzlies,Los Angeles Lakers,Unibet,2025-11-01T00:03:31Z,spreads,Los Angeles Lakers,-2.5,1.93
+8cf5f0182f14070fbb4decdff17134ed,Memphis Grizzlies,Los Angeles Lakers,Unibet,2025-11-01T00:03:31Z,spreads,Memphis Grizzlies,2.5,1.89
+17245e545f4c4aa961de57270f16b2c7,Portland Trail Blazers,Denver Nuggets,Unibet,2025-11-01T00:03:31Z,h2h,Denver Nuggets,,1.46
+17245e545f4c4aa961de57270f16b2c7,Portland Trail Blazers,Denver Nuggets,Unibet,2025-11-01T00:03:31Z,h2h,Portland Trail Blazers,,2.75
+17245e545f4c4aa961de57270f16b2c7,Portland Trail Blazers,Denver Nuggets,Unibet,2025-11-01T00:03:31Z,spreads,Denver Nuggets,-5.0,1.88
+17245e545f4c4aa961de57270f16b2c7,Portland Trail Blazers,Denver Nuggets,Unibet,2025-11-01T00:03:31Z,spreads,Portland Trail Blazers,5.0,1.95
+a89a548bc7214404c8d7abfe85817c80,Phoenix Suns,Utah Jazz,Unibet,2025-11-01T00:03:31Z,h2h,Phoenix Suns,,1.65
+a89a548bc7214404c8d7abfe85817c80,Phoenix Suns,Utah Jazz,Unibet,2025-11-01T00:03:31Z,h2h,Utah Jazz,,2.28
+a89a548bc7214404c8d7abfe85817c80,Phoenix Suns,Utah Jazz,Unibet,2025-11-01T00:03:31Z,spreads,Phoenix Suns,-3.0,1.88
+a89a548bc7214404c8d7abfe85817c80,Phoenix Suns,Utah Jazz,Unibet,2025-11-01T00:03:31Z,spreads,Utah Jazz,3.0,1.94
+c06e17e4142d0a944fb49b49e0a2de6c,Los Angeles Clippers,New Orleans Pelicans,Unibet,2025-11-01T00:03:31Z,h2h,Los Angeles Clippers,,1.19
+c06e17e4142d0a944fb49b49e0a2de6c,Los Angeles Clippers,New Orleans Pelicans,Unibet,2025-11-01T00:03:31Z,h2h,New Orleans Pelicans,,4.8
+c06e17e4142d0a944fb49b49e0a2de6c,Los Angeles Clippers,New Orleans Pelicans,Unibet,2025-11-01T00:03:31Z,spreads,Los Angeles Clippers,-11.5,1.93
+c06e17e4142d0a944fb49b49e0a2de6c,Los Angeles Clippers,New Orleans Pelicans,Unibet,2025-11-01T00:03:31Z,spreads,New Orleans Pelicans,11.5,1.89
+f557c9173a46a3c7c87afb4bd68f6644,New York Knicks,Cleveland Cavaliers,Unibet,2025-11-01T00:03:31Z,h2h,Cleveland Cavaliers,,2.18
+f557c9173a46a3c7c87afb4bd68f6644,New York Knicks,Cleveland Cavaliers,Unibet,2025-11-01T00:03:31Z,h2h,New York Knicks,,1.7
+f557c9173a46a3c7c87afb4bd68f6644,New York Knicks,Cleveland Cavaliers,Unibet,2025-11-01T00:03:31Z,spreads,Cleveland Cavaliers,2.5,1.91
+f557c9173a46a3c7c87afb4bd68f6644,New York Knicks,Cleveland Cavaliers,Unibet,2025-11-01T00:03:31Z,spreads,New York Knicks,-2.5,1.91
+4ca0a40cec306fd9a3c9b36b1e76500e,Oklahoma City Thunder,San Antonio Spurs,Unibet,2025-11-01T00:03:31Z,h2h,Oklahoma City Thunder,,1.24
+4ca0a40cec306fd9a3c9b36b1e76500e,Oklahoma City Thunder,San Antonio Spurs,Unibet,2025-11-01T00:03:31Z,h2h,San Antonio Spurs,,4.1
+4ca0a40cec306fd9a3c9b36b1e76500e,Oklahoma City Thunder,San Antonio Spurs,Unibet,2025-11-01T00:03:31Z,spreads,Oklahoma City Thunder,-9.5,1.91
+4ca0a40cec306fd9a3c9b36b1e76500e,Oklahoma City Thunder,San Antonio Spurs,Unibet,2025-11-01T00:03:31Z,spreads,San Antonio Spurs,9.5,1.91
+9010f7d8f26d5880c63b67355800f997,Golden State Warriors,Dallas Mavericks,Unibet,2025-11-01T00:03:31Z,h2h,Dallas Mavericks,,2.65
+9010f7d8f26d5880c63b67355800f997,Golden State Warriors,Dallas Mavericks,Unibet,2025-11-01T00:03:31Z,h2h,Golden State Warriors,,1.5
+9010f7d8f26d5880c63b67355800f997,Golden State Warriors,Dallas Mavericks,Unibet,2025-11-01T00:03:31Z,spreads,Dallas Mavericks,4.5,1.92
+9010f7d8f26d5880c63b67355800f997,Golden State Warriors,Dallas Mavericks,Unibet,2025-11-01T00:03:31Z,spreads,Golden State Warriors,-4.5,1.9
+6b9d46fb1b22af30b771b5f6b8a4c6f8,Denver Nuggets,Minnesota Timberwolves,Unibet,2025-11-01T00:03:31Z,h2h,Denver Nuggets,,1.46
+6b9d46fb1b22af30b771b5f6b8a4c6f8,Denver Nuggets,Minnesota Timberwolves,Unibet,2025-11-01T00:03:31Z,h2h,Minnesota Timberwolves,,2.75
+6b9d46fb1b22af30b771b5f6b8a4c6f8,Denver Nuggets,Minnesota Timberwolves,Unibet,2025-11-01T00:03:31Z,spreads,Denver Nuggets,-5.0,1.88
+6b9d46fb1b22af30b771b5f6b8a4c6f8,Denver Nuggets,Minnesota Timberwolves,Unibet,2025-11-01T00:03:31Z,spreads,Minnesota Timberwolves,5.0,1.94
